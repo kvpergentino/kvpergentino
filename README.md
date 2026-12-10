@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img alt="Kathelyn Pergentino, analytics engineering for healthcare. B.Sc. in Data Science at Univesp, in progress. Animated field of data points, one marked in teal." src="assets/banner-dark.svg" width="100%"></picture>
 
-<p>
+
 I build data solutions for infectious disease teams, from raw lab data to automated dashboards.
 </p>
 
