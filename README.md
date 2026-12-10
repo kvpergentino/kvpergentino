@@ -2,7 +2,7 @@
 
 I develop data solutions for infectious disease teams, turning raw laboratory data into reliable indicators and automated dashboards.
 
-I also work in market intelligence at Scanntech, on the team behind the company's studies of Brazilian retail and consumption, such as its 2026 study on how weight-loss drugs are changing grocery baskets.
+I also work in market intelligence at Scanntech, on the team behind the company's studies of Brazilian retail and consumption.
 
 <a href="https://github.com/kvpergentino/pseudomonia-rag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-publication-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-publication-light.svg"><img alt="PseudomonIA: grounded RAG for antimicrobial prescribing, anchored in the WHO AWaRe antibiotic book. Published in the Brazilian Journal of Infectious Diseases, 2026, with Dr. Luis Felipe Silva Visconde." src="assets/card-publication-dark.svg" width="100%"></picture></a>
 
