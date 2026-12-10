@@ -2,8 +2,6 @@
 
 
 I build data solutions for infectious disease teams, from raw lab data to automated dashboards.
-</p>
-
 <p>
 I also work in market intelligence at Scanntech Brasil, collaborating on retail and consumption studies.
 </p>
