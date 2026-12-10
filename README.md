@@ -1,9 +1,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img alt="Kathelyn Pergentino, analytics engineering for healthcare. B.Sc. in Data Science at Univesp, in progress. Animated field of data points, one marked in teal." src="assets/banner-dark.svg" width="100%"></picture>
 
-
-I build data solutions for infectious disease teams, from raw lab data to automated dashboards.
-<p>
-I also work in market intelligence at Scanntech Brasil, collaborating on retail and consumption studies.
+I build data solutions for infectious disease teams, from raw lab data to automated dashboards.<br>
+I also work in market intelligence at Scanntech Brasil, collaborating on retail and consumption studies.<br>
 </p>
 
 <a href="https://github.com/kvpergentino/pseudomonia-rag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-publication-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-publication-light.svg"><img alt="PseudomonIA: grounded RAG for antimicrobial prescribing, anchored in the WHO AWaRe antibiotic book. Published in the Brazilian Journal of Infectious Diseases, 2026, with Dr. Luis Felipe Silva Visconde." src="assets/card-publication-dark.svg" width="100%"></picture></a>
