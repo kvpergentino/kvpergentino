@@ -1,7 +1,7 @@
 """Visual identity for github.com/kvpergentino.
 
 One language everywhere: filled points and rings. Greys carry everything;
-the teal ring marks the one point that matters (it comes from the logo).
+the gold ring marks the one point that matters (it comes from the logo).
 Standard library only, so the GitHub Action needs no installs.
 """
 import base64
@@ -12,15 +12,15 @@ from pathlib import Path
 FONT_DIR = Path(__file__).parent / "fonts"
 
 PALETTES = {
-    "dark": dict(card="#151A20", line="#2A313A", text="#E6EDF3", text2="#C9D1D9", mid="#8B949E",
-                 dim="#4A525C", faint="#262C34", teal="#4C8E8E", teal_text="#7FC4C1", page="#0D1117"),
-    "light": dict(card="#F6F8FA", line="#D1D9E0", text="#1F2328", text2="#31363C", mid="#59636E",
-                  dim="#AEB7C2", faint="#E6EAEF", teal="#3A7D7C", teal_text="#2C6766", page="#FFFFFF"),
+    "dark": dict(card="#181818", line="#2C2C2C", text="#E6E6E6", text2="#CACACA", mid="#8C8C8C",
+                 dim="#4A4A4A", faint="#242424", teal="#D9A55A", teal_text="#E6BC7A", page="#0D1117"),
+    "light": dict(card="#F4F3F1", line="#DCDAD6", text="#21201E", text2="#33312E", mid="#64615C",
+                  dim="#B4B1AC", faint="#E9E7E4", teal="#A87728", teal_text="#855C17", page="#FFFFFF"),
 }
 
 FONTS = {  # css family name -> (weight, file)
     "Cond": [(400, "PlexCond-400.woff2"), (500, "PlexCond-500.woff2"), (600, "PlexCond-600.woff2")],
-    "Sans": [(400, "Inter-400.woff2")],
+    "Sans": [(400, "PlexSans-400.woff2")],
     "Mono": [(400, "PlexMono-400.woff2")],
 }
 
@@ -54,7 +54,7 @@ def font_css(families=("Cond", "Sans"), chars=None, weights=None):
 _ADV = {}
 
 
-def text_width(s, size, file="Inter-400.woff2"):
+def text_width(s, size, file="PlexSans-400.woff2"):
     """Advance width of a string, read from the font itself (fontTools only needed when building badges)."""
     if file not in _ADV:
         from fontTools.ttLib import TTFont

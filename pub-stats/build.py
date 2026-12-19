@@ -4,7 +4,8 @@ Run weekly by .github/workflows/pub-stats.yml:
     python pub-stats/build.py
 Reads https://bjid.org.br/en-estadisticas-S1413867026009293 (a public table of monthly HTML views
 and PDF downloads), keeps a cache in pub-stats/data.json and redraws assets/card-publication-*.svg.
-If the page can't be read, the card is rebuilt from the cache and keeps the date of the last good read."""
+The card counts closed months only (through the month before the read), because the BJID page keeps
+counting the current month day by day. If the page can't be read, the card is rebuilt from the cache."""
 import datetime as dt
 import json
 import re
@@ -86,12 +87,14 @@ def fetch():
 
 def card(rows, theme, fetched):
     p, W, H = PALETTES[theme], 1200, 300
-    total = sum(r["html"] + r["pdf"] for r in rows)
-    first = rows[0]["month"]
-    since = f'{MONTHS_LONG[int(first[5:]) - 1]} {first[:4]}'
-    # the current month is still running: the chart shows complete months only, the total counts everything
+    # BJID counts the running month as it goes, so the card uses closed months only:
+    # the total and the chart both stop at the month before the read.
     this_month = f"{fetched:%Y-%m}" if fetched else None
-    full = [r for r in rows if r["month"] != this_month][-10:]
+    done = [r for r in rows if this_month is None or r["month"] < this_month]
+    total = sum(r["html"] + r["pdf"] for r in done)
+    last = done[-1]["month"]
+    through = f'{MONTHS_LONG[int(last[5:]) - 1]} {last[:4]}'
+    full = done[-10:]
     x0, x1, base, step, unit = 724, 1160, 246, 7.0, 10
     gap = (x1 - x0) / max(1, len(full) - 1)
     b = [frame(W, H, p, r=14),
@@ -102,9 +105,7 @@ def card(rows, theme, fetched):
          text(60, 220, "Published in the Brazilian Journal of Infectious Diseases, 2026", 21, p["text2"], weight=500),
          text(60, 252, "with Dr. Luis Felipe Silva Visconde", 21, p["mid"]),
          text(716, 74, f"{total:,}", 40, p["teal_text"], weight=600),
-         text(716, 100, f"views and downloads since {since}", 17, p["text2"], family="Sans")]
-    if fetched:
-        b.append(text(1166, 74, f"Updated {MONTHS[fetched.month - 1]} {fetched.day}", 15, p["mid"], family="Sans", anchor="end"))
+         text(716, 100, f"views and downloads through {through}", 17, p["text2"], family="Sans")]
     for i, r in enumerate(full):
         x, n = x0 + i * gap, max(1, round((r["html"] + r["pdf"]) / unit))
         last = i == len(full) - 1
@@ -116,7 +117,7 @@ def card(rows, theme, fetched):
     b.append(text(1166, 100, "1 point = 10", 15, p["mid"], family="Sans", anchor="end"))
     title = ("PseudomonIA: grounded RAG for antimicrobial prescribing, anchored in the WHO AWaRe antibiotic book. "
              "Published in the Brazilian Journal of Infectious Diseases, 2026, with Dr. Luis Felipe Silva Visconde. "
-             f"{total:,} views and downloads since {since}, by month.")
+             f"{total:,} views and downloads through {through}, by month.")
     return svg(W, H, "".join(b), title)
 
 
