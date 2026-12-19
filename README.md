@@ -1,8 +1,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img alt="Kathelyn Pergentino, Data Science B.Sc. student (5th of 8 semesters) and Market Intelligence Analyst at Scanntech. Animated field of data points, one marked in gold." src="assets/banner-dark.svg" width="100%"></picture>
 
 <p>
-Data Science undergraduate and Market Intelligence Analyst<br>
-at Scanntech Brasil, working on retail and consumption studies.<br>
+Data Science undergraduate and Market Intelligence Analyst at Scanntech Brasil,<br>working on retail and consumption studies.<br>
 I also build data solutions for infectious disease teams,<br>
 from raw lab data to reliable indicators.
 </p>
